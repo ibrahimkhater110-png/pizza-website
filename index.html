@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Best - The Taste of Italy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary: #ff4f2f;      /* Hot Red/Orange */
+      --secondary: #ffb33f;    /* Cheese Yellow */
+      --dark: #0e0e1a;         /* Deep Blue/Black */
+      /* Glass color: dark, slightly transparent */
+      --glass: rgba(15, 15, 25, 0.85); 
+      --light: #ffffff;
+      --muted: #b9b9c7;
+      --radius: 24px; /* Slightly rounder corners for modern look */
+      --shadow: 0 20px 40px rgba(0,0,0,0.6);
+      --max-width: 1280px;
+    }
+
+    /* --- RESET & BASE STYLES --- */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'Poppins',sans-serif;
+      background: #050505; /* Fallback color if BG doesn't load */
+      color:var(--light);
+      line-height:1.7;
+      overflow-x:hidden;
+    }
+
+    /* --- ANIMATIONS --- */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-block { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+
+    /* --- THE BIG BACKGROUND SETUP --- */
+    .big-bg{
+      /* IMPORTANT: Ensure 'BACKGROUND.jpeg' exists in your folder.
+         Use a dark, high-quality image for best results.
+      */
+      background-image:url('BACKGROUND.jpeg'); 
+      background-size:cover;
+      background-position:center center;
+      /* 'fixed' makes the background stay still while content scrolls over it */
+      background-attachment:fixed; 
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+    }
+    /* An overlay to ensure text is readable on top of the image */
+    .big-bg::before {
+      content: ''; position: absolute; inset:0;
+      background: rgba(0,0,0,0.5); /* Darkens background by 50% */
+      z-index: 1;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:20px; position: relative; z-index: 2;}
+
+    /* --- GLASSMORNPHISM PANEL --- */
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(120%); /* Strong blur effect */
+      -webkit-backdrop-filter: blur(16px) saturate(120%);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* --- NAVBAR --- */
+    header{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 30px; margin-top: 20px;
+    }
+    .brand{display:flex;align-items:center;gap:15px;text-decoration:none;color:var(--light);}
+    .logo{
+      width:50px;height:50px;border-radius:14px;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      display:grid;place-items:center; color:#000;font-weight:900;font-size:22px;
+      box-shadow: 0 5px 15px rgba(255, 79, 47, 0.5);
+    }
+    .brand h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.5px;}
+    nav ul{display:flex;list-style:none;gap:30px}
+    nav a{text-decoration:none;color:var(--muted);font-weight:600; transition:0.3s; font-size: 15px;}
+    nav a:hover{color:var(--primary);}
+    .nav-btn{
+      background:var(--light); color:var(--dark); padding:12px 28px; border-radius:50px;
+      font-weight:700; text-decoration:none; transition:0.3s;
+    }
+    .nav-btn:hover{background:var(--primary); color:white; transform: translateY(-2px);}
+
+    /* --- HERO SECTION --- */
+    .hero{
+      margin-top:40px; padding:60px;
+      display:grid; grid-template-columns: 1.1fr 0.9fr; gap:60px; align-items:center;
+    }
+    .hero h1{
+      font-size:72px; font-weight:900; line-height:1.05; margin-bottom: 25px;
+      /* Gradient text effect */
+      background: linear-gradient(to right bottom, #ffffff, #ffb33f);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p{font-size: 18px; color:var(--muted); margin-bottom: 35px; max-width: 90%;}
+    
+    .btn-primary{
+      display:inline-block; background:linear-gradient(135deg,var(--primary),var(--secondary));
+      padding:18px 38px; border-radius:50px; color:#000; font-weight:800; text-decoration:none;
+      box-shadow: 0 10px 25px rgba(255, 79, 47, 0.4); transition:0.3s;
+    }
+    .btn-primary:hover{transform:translateY(-4px); box-shadow: 0 20px 40px rgba(255, 79, 47, 0.6);}
+
+    /* --- TITLES --- */
+    .section-title { text-align: center; margin-bottom: 60px; }
+    .section-title h2 { font-size: 48px; font-weight: 900; text-transform: uppercase; letter-spacing: -1px;}
+    .section-title span { color: var(--primary); }
+
+    /* --- ABOUT US SECTION --- */
+    .about-section { margin-top: 120px; padding: 50px; }
+    .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-text h3 { font-size: 36px; margin-bottom: 25px; line-height: 1.2; font-weight: 800;}
+    .about-text p { color: var(--muted); margin-bottom: 20px; font-size: 16px;}
+    
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 40px; }
+    .stat-box {
+      background: rgba(255,255,255,0.07); padding: 25px; border-radius: 18px; text-align: center;
+      border: 1px solid rgba(255,255,255,0.05); transition: 0.3s;
+    }
+    .stat-box:hover { background: rgba(255,255,255,0.1); transform: translateY(-5px); }
+    .stat-number { font-size: 38px; font-weight: 900; color: var(--secondary); display: block; }
+    .stat-label { font-size: 14px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px;}
+
+    .about-img-wrapper {
+      position: relative;
+      height: 550px; width: 100%; border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,0.1);
+    }
+    .about-img {
+      width: 100%; height: 100%; background-size: cover; background-position: center;
+      transition: 0.5s;
+    }
+    .about-img-wrapper:hover .about-img { transform: scale(1.05); } /* Slight zoom on hover */
+
+    /* --- MASTERPIECES (MENU) SECTION --- */
+    .menu-section { margin-top: 120px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; }
+    
+    .menu-card {
+      background: #12121a; /* Solid dark background for cards */
+      border-radius: 20px; overflow: hidden; transition: all 0.3s ease;
+      border: 1px solid #252535; position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    /* Glow effect on hover */
+    .menu-card:hover { 
+      transform: translateY(-12px); 
+      border-color: var(--primary);
+      box-shadow: 0 20px 50px rgba(255, 79, 47, 0.2); 
+    }
+    
+    .badge {
+      position: absolute; top: 20px; right: 20px; z-index: 2;
+      background: linear-gradient(135deg,var(--primary),var(--secondary)); color: #000;
+      padding: 6px 14px; font-size: 12px; font-weight: 800; border-radius: 20px;
+      text-transform: uppercase; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .card-img-container { height: 240px; overflow: hidden; }
+    .card-img { 
+      width: 100%; height: 100%; 
+      background-size: cover; background-position: center; transition: 0.5s;
+    }
+    .menu-card:hover .card-img { transform: scale(1.1); } /* Zoom image on card hover */
+    
+    .card-info { padding: 30px; }
+    .card-info h3 { font-size: 24px; margin-bottom: 10px; font-weight: 700; }
+    .card-info p { color: var(--muted); font-size: 15px; margin-bottom: 20px; line-height: 1.5; }
+    
+    .price-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .price { font-size: 26px; font-weight: 800; color: var(--primary); }
+    .add-btn { 
+      background: #252535; color: white; width: 45px; height: 45px; 
+      border-radius: 50%; display: grid; place-items: center; font-size: 20px;
+      cursor: pointer; transition: 0.3s;
+    }
+    .add-btn:hover { background: var(--primary); color: #000; transform: rotate(90deg); }
+
+    /* --- CONTACT SECTION --- */
+    .contact-section { margin-top: 120px; max-width: 900px; margin-left: auto; margin-right: auto; padding: 50px;}
+    form { display: grid; gap: 25px; }
+    .form-group { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+    input, textarea {
+      width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      padding: 18px; border-radius: 14px; color: white; font-family: inherit; font-size: 16px;
+      transition: 0.3s;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); background: rgba(255,255,255,0.1); }
+    button[type="submit"] {
+      background: linear-gradient(135deg,var(--primary),var(--secondary)); color: #000; border: none;
+      padding: 18px; border-radius: 14px; font-weight: 800; font-size: 18px; cursor: pointer;
+      transition: 0.3s;
+    }
+    button[type="submit"]:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255, 79, 47, 0.4); }
+
+    /* --- FOOTER --- */
+    footer {
+      margin-top: 100px; padding: 50px 20px; text-align: center;
+      background: #020205; color: var(--muted);
+    }
+
+    /* --- RESPONSIVE --- */
+    @media(max-width: 960px){
+      .hero, .about-content, .form-group { grid-template-columns: 1fr; gap: 40px; }
+      nav { display: none; } /* Hide nav links on mobile */
+      header { justify-content: center; } .nav-btn { display: none; } /* Simplify header */
+      .hero { padding: 40px 30px; text-align: center; }
+      .hero h1 { font-size: 48px; }
+      .about-section, .contact-section { padding: 30px; }
+      .about-img-wrapper { height: 350px; order: -1; } /* Image on top on mobile */
+      .section-title h2 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="big-bg">
+  <div class="container">
+
+    <header class="glass-panel animate-block">
+      <a class="brand" href="#">
+        <div class="logo">PB</div>
+        <h2>Pizza Best</h2>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">Our Story</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="nav-btn">Book a Table</a>
+    </header>
+
+    <section id="home" class="hero glass-panel animate-block delay-1">
+      <div>
+        <h1>Authentic Taste.<br>Modern Craft.</h1>
+        <p>
+          Experience the perfect fusion of traditional Neapolitan techniques and bold, modern flavors. Sourdough crust, 48-hour fermentation, and ingredients that speak for themselves.
+        </p>
+        <a href="#menu" class="btn-primary">Explore the Menu</a>
+      </div>
+      <div style="height: 400px; border-radius: 24px; background-image: url('hero-pizza.jpg'); background-size: cover; background-position: center; box-shadow: var(--shadow);"></div>
+    </section>
+
+    <section id="about" class="about-section glass-panel animate-block delay-2">
+      <div class="section-title">
+        <h2>The Art of <span>Dough</span></h2>
+      </div>
+      
+      <div class="about-content">
+        <div class="about-text">
+          <h3>It's not fast food. It's slow food, served fast.</h3>
+          <p>
+            We believe great pizza starts long before it hits the oven. Our journey began in 1998, obsessed with perfecting hydration and fermentation.
+          </p>
+          <p>
+            We use only San Marzano tomatoes grown in volcanic soil, and our mozzarella di bufala arrives fresh from Campania twice a week. No shortcuts. Just passion.
+          </p>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-number">48hr</span>
+              <span class="stat-label">Dough Rising</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-number">90sec</span>
+              <span class="stat-label">In 900°F Oven</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-img-wrapper">
+            <div class="about-img" style="background-image: url('chef-kitchen.jpg');"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+      <div class="section-title animate-block">
+        <h2>Our <span>Masterpieces</span></h2>
+        <p style="color:var(--muted); margin-top: 10px; font-size: 18px;">Fired in our stone oven at 900°F</p>
+      </div>
+
+      <div class="menu-grid">
+        
+        <div class="menu-card animate-block delay-1">
+          <div class="badge">Signature</div>
+          <div class="card-img-container">
+            <div class="card-img" style="background-image: url('pizza_margherita.jpg');"></div>
+          </div>
+          <div class="card-info">
+            <h3>Royal Margherita</h3>
+            <p>San Marzano tomato sauce, imported Buffalo mozzarella, fresh basil, EVOO.</p>
+            <div class="price-row">
+              <span class="price">$15.00</span>
+              <div class="add-btn">+</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card animate-block delay-2">
+           <div class="card-img-container">
+            <div class="card-img" style="background-image: url('pizza_diablo.jpg');"></div>
+          </div>
+          <div class="card-info">
+            <h3>Spicy Diablo</h3>
+            <p>Double spicy salami, Calabria chilli flakes, roasted red peppers, hot honey glaze.</p>
+            <div class="price-row">
+              <span class="price">$17.50</span>
+              <div class="add-btn">+</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card animate-block delay-3">
+           <div class="badge" style="background: #fff; color:#000;">Vegetarian</div>
+           <div class="card-img-container">
+            <div class="card-img" style="background-image: url('pizza_truffle.jpg');"></div>
+          </div>
+          <div class="card-info">
+            <h3>Forest Truffle</h3>
+            <p>White mascarpone base, wild mushrooms, black truffle oil, parmesan shavings.</p>
+            <div class="price-row">
+              <span class="price">$19.00</span>
+              <div class="add-btn">+</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card animate-block delay-1">
+           <div class="card-img-container">
+            <div class="card-img" style="background-image: url('pizza_meat.jpg');"></div>
+          </div>
+          <div class="card-info">
+            <h3>The Butcher</h3>
+            <p>A hearty mix of Italian fennel sausage, crispy bacon, smoked ham, and pepperoni.</p>
+            <div class="price-row">
+              <span class="price">$20.00</span>
+              <div class="add-btn">+</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card animate-block delay-2">
+           <div class="card-img-container">
+            <div class="card-img" style="background-image: url('pizza_veggie.jpg');"></div>
+          </div>
+          <div class="card-info">
+            <h3>Garden State</h3>
+            <p>Basil pesto base, spinach, artichoke hearts, cherry tomatoes, and goat cheese.</p>
+            <div class="price-row">
+              <span class="price">$16.50</span>
+              <div class="add-btn">+</div>
+            </div>
+          </div>
+        </div>
+
+         <div class="menu-card animate-block delay-3">
+           <div class="badge">Premium</div>
+           <div class="card-img-container">
+            <div class="card-img" style="background-image: url('pizza_prosciutto.jpg');"></div>
+          </div>
+          <div class="card-info">
+            <h3>Prosciutto & Fig</h3>
+            <p>Aged prosciutto, fresh fig jam, gorgonzola cheese, finished with balsamic glaze.</p>
+            <div class="price-row">
+              <span class="price">$21.00</span>
+              <div class="add-btn">+</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section glass-panel animate-block">
+      <div class="section-title">
+        <h2>Get in <span>Touch</span></h2>
+        <p style="color:var(--muted)">Questions or special events?</p>
+      </div>
+      <form>
+        <div class="form-group">
+          <input type="text" placeholder="Your Name" required>
+          <input type="text" placeholder="Phone Number">
+        </div>
+        <input type="email" placeholder="Email Address" required>
+        <textarea rows="5" placeholder="How can we help you?"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+  </div> <footer>
+    <h2>PZ Best</h2>
+    <p style="margin: 20px 0;">&copy; 2025 Pizza Best. Crafted with passion.</p>
+  </footer>
+
+</div> </body>
+</html>
