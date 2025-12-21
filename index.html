@@ -1,157 +1,264 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pizza Best - The Taste of Italy</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizza Best | Premium Italian Pizza</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
 
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: #050505;
-      color: #fff;
-    }
+<style>
+:root{
+  --primary:#ff4f2f;
+  --secondary:#ffb347;
+  --dark:#0b0b12;
+  --light:#ffffff;
+  --muted:#b8b8c8;
+}
 
-    .big-bg {
-      background-image: url('pizza.jpg');
-      background-size: cover;
-      background-position: center;
-      min-height: 100vh;
-    }
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Poppins',sans-serif;
+  background:#000;
+  color:var(--light);
+}
 
-    header {
-      padding: 20px;
-      text-align: center;
-      font-size: 28px;
-      font-weight: 900;
-    }
+/* BIG BACKGROUND */
+.hero-bg{
+  background:url('pizza.jpg') center/cover no-repeat;
+  min-height:100vh;
+  position:relative;
+}
+.hero-bg::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+.container{
+  position:relative;
+  z-index:2;
+  max-width:1200px;
+  margin:auto;
+  padding:30px;
+}
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px;
-      padding: 60px;
-      align-items: center;
-    }
+/* HEADER */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-size:28px;
+  font-weight:900;
+  color:var(--secondary);
+}
+nav a{
+  margin-left:25px;
+  color:var(--light);
+  text-decoration:none;
+  font-weight:600;
+}
+nav a:hover{color:var(--primary);}
 
-    .hero-img {
-      height: 350px;
-      border-radius: 20px;
-      background-image: url('pizza.jpg');
-      background-size: cover;
-      background-position: center;
-    }
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  margin-top:80px;
+  align-items:center;
+}
+.hero h1{
+  font-size:64px;
+  font-weight:900;
+  line-height:1.1;
+}
+.hero p{
+  margin:25px 0;
+  color:var(--muted);
+  font-size:18px;
+}
+.btn{
+  display:inline-block;
+  padding:16px 36px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#000;
+  border-radius:50px;
+  font-weight:800;
+  text-decoration:none;
+}
+.hero-img{
+  height:420px;
+  border-radius:30px;
+  background:url('margherita.jpeg') center/cover no-repeat;
+}
 
-    .menu {
-      padding: 60px;
-    }
+/* SECTION */
+section{margin-top:120px}
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+.section-title h2{
+  font-size:48px;
+  font-weight:900;
+}
+.section-title span{color:var(--primary);}
 
-    .menu h2 {
-      text-align: center;
-      font-size: 42px;
-      margin-bottom: 40px;
-    }
+/* MENU */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+.card{
+  background:#11111c;
+  border-radius:24px;
+  overflow:hidden;
+  transition:.4s;
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 20px 40px rgba(255,79,47,.3);
+}
+.card-img{
+  height:220px;
+  background-size:cover;
+  background-position:center;
+}
+.card-body{
+  padding:25px;
+}
+.card-body h3{font-size:22px}
+.card-body p{color:var(--muted);font-size:14px;margin:10px 0}
+.price{color:var(--secondary);font-weight:800;font-size:20px}
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 30px;
-    }
+/* CONTACT */
+.contact-box{
+  background:#11111c;
+  border-radius:30px;
+  padding:50px;
+  text-align:center;
+}
+.whatsapp-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:25px;
+  padding:18px 40px;
+  background:#25D366;
+  color:#000;
+  font-weight:900;
+  border-radius:50px;
+  text-decoration:none;
+  font-size:18px;
+}
 
-    .card {
-      background: #111;
-      border-radius: 20px;
-      overflow: hidden;
-    }
+/* FOOTER */
+footer{
+  margin-top:120px;
+  padding:40px;
+  text-align:center;
+  color:var(--muted);
+  background:#050509;
+}
 
-    .card-img {
-      height: 200px;
-      background-size: cover;
-      background-position: center;
-    }
-
-    .card-info {
-      padding: 20px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      background: #020205;
-      margin-top: 80px;
-    }
-
-    @media (max-width: 800px) {
-      .hero {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-    }
-  </style>
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero h1{font-size:44px}
+}
+</style>
 </head>
 
 <body>
 
-  <div class="big-bg">
+<div class="hero-bg">
+  <div class="container">
 
-    <header>🍕 Pizza Best</header>
+    <header>
+      <div class="logo">🍕 Pizza Best</div>
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-    <section class="hero">
+    <div class="hero">
       <div>
-        <h1>Authentic Italian Pizza</h1>
-        <p>Fresh ingredients, stone oven, unforgettable taste.</p>
+        <h1>Italian Pizza<br>Done Right</h1>
+        <p>Stone oven baked, premium ingredients, unforgettable taste.</p>
+        <a href="#menu" class="btn">View Menu</a>
       </div>
       <div class="hero-img"></div>
-    </section>
-
-    <section class="menu">
-      <h2>Our Menu</h2>
-
-      <div class="menu-grid">
-
-        <div class="card">
-          <div class="card-img" style="background-image: url('margherita.jpeg');"></div>
-          <div class="card-info">
-            <h3>Margherita</h3>
-            <p>Classic tomato & mozzarella</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-img" style="background-image: url('BBQChicken.jpeg');"></div>
-          <div class="card-info">
-            <h3>BBQ Chicken</h3>
-            <p>Smoky BBQ sauce & chicken</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-img" style="background-image: url('PepperoniSpecial.jpeg');"></div>
-          <div class="card-info">
-            <h3>Pepperoni</h3>
-            <p>Spicy pepperoni & cheese</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-img" style="background-image: url('VeggieDelight.jpeg');"></div>
-          <div class="card-info">
-            <h3>Veggie Delight</h3>
-            <p>Fresh vegetables & herbs</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <footer>
-      © 2025 Pizza Best
-    </footer>
+    </div>
 
   </div>
+</div>
+
+<section id="menu" class="container">
+  <div class="section-title">
+    <h2>Our <span>Menu</span></h2>
+  </div>
+
+  <div class="menu-grid">
+    <div class="card">
+      <div class="card-img" style="background-image:url('margherita.jpeg')"></div>
+      <div class="card-body">
+        <h3>Margherita</h3>
+        <p>Tomato, mozzarella, basil</p>
+        <div class="price">$15</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background-image:url('BBQChicken.jpeg')"></div>
+      <div class="card-body">
+        <h3>BBQ Chicken</h3>
+        <p>Smoky BBQ & grilled chicken</p>
+        <div class="price">$18</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background-image:url('PepperoniSpecial.jpeg')"></div>
+      <div class="card-body">
+        <h3>Pepperoni</h3>
+        <p>Classic spicy pepperoni</p>
+        <div class="price">$17</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img" style="background-image:url('VeggieDelight.jpeg')"></div>
+      <div class="card-body">
+        <h3>Veggie Delight</h3>
+        <p>Fresh vegetables & herbs</p>
+        <div class="price">$16</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="container">
+  <div class="contact-box">
+    <h2>Order on WhatsApp</h2>
+    <p style="color:var(--muted)">Click below to chat with us instantly</p>
+
+    <!-- 🔴 CHANGE NUMBER HERE -->
+    <a class="whatsapp-btn"
+       href="https://wa.me/201234567890"
+       target="_blank">
+       💬 Chat on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2025 Pizza Best · Premium Italian Pizza
+</footer>
 
 </body>
 </html>
